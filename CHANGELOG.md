@@ -1,5 +1,12 @@
 # Mudanças
 
+## 0.5.1
+
+- a pergunta de pareamento some na hora quando o outro computador cancela
+- bibliotecas atualizadas, entre elas a de criptografia (cryptography 51)
+- os testes no Mac rodam à parte, então um GitHub sem Mac livre não deixa o selo de testes vermelho
+- atualizações de bibliotecas e de ações do GitHub chegam sozinhas como pull request toda semana
+
 ## 0.5.0
 
 - instalador para Windows (`MouKey-Setup.exe`): menu Iniciar, atalho na área de trabalho, abrir com o Windows, aparece em Configurações > Aplicativos e desinstala limpo. Sem pedir senha de administrador
