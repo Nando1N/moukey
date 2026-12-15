@@ -59,3 +59,36 @@ def test_notices_when_the_other_side_hangs_up():
         assert hung_up(a)
     finally:
         a.close()
+
+
+def test_question_closes_when_the_other_side_says_no():
+    import socket
+
+    from moukey import pairing
+    from moukey.core import hung_up
+
+    a, b = socket.socketpair()
+    try:
+        # the other person clicks cancel: "no" goes out, connection stays open a moment
+        pairing.wire.send_frame(b, b"no")
+        assert hung_up(a)
+    finally:
+        a.close()
+        b.close()
+
+
+def test_a_yes_waiting_doesnt_close_the_question():
+    import socket
+
+    from moukey import pairing
+    from moukey.core import hung_up
+
+    a, b = socket.socketpair()
+    try:
+        pairing.wire.send_frame(b, b"yes")
+        assert not hung_up(a)
+        # and it's still there to be read by the real answer
+        assert pairing.wire.recv_frame(a) == b"yes"
+    finally:
+        a.close()
+        b.close()

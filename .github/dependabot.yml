@@ -1,0 +1,18 @@
+# opens a pull request when a library or a github action has a new version.
+# each one goes through the tests like any other change before it gets in
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      bibliotecas:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

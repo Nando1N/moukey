@@ -26,6 +26,10 @@ from moukey.pairing import PairingFailed
 from moukey.protocol import CLIP_FILES, BadMessage, encode
 from moukey.remote import run_link
 from moukey.session import session
+from moukey.wire import pack
+
+# what pairing.confirm sends when the person on the other side says no
+REFUSED = pack(b"no")
 
 log = logging.getLogger("moukey")
 
@@ -700,9 +704,14 @@ def picture_ok(path) -> bool:
 
 
 def hung_up(sock: socket.socket) -> bool:
-    """true when the other side closed the connection, without eating any of its data"""
+    """true when the other side is gone or already said no, without eating any of its data"""
     try:
         ready, _, _ = select.select([sock], [], [], 0)
-        return bool(ready) and sock.recv(1, socket.MSG_PEEK) == b""
+        if not ready:
+            return False
+        waiting = sock.recv(len(REFUSED), socket.MSG_PEEK)
     except (OSError, ValueError):
         return True
+    # cancel on the other side sends "no" and hangs up. that "no" sits in the queue, so
+    # the closed connection alone would only show up after we answer too
+    return waiting == b"" or waiting == REFUSED
