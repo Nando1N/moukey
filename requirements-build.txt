@@ -14,7 +14,7 @@ pillow==13.0.0
 pluggy==1.7.0
 proxy_tools==0.1.0
 pycparser==3.12
-Pygments==2.21.0
+Pygments==2.21.1
 pyinstaller==6.22.3
 pyinstaller-hooks-contrib==2026.11
 pynput==1.8.2
@@ -24,7 +24,7 @@ pytest==9.2.0
 pythonnet==3.2.1
 pywebview==6.2.1
 pywin32-ctypes==0.2.3
-ruff==0.17.7
+ruff==0.17.8
 setuptools==84.2.1
 six==1.17.0
 typing_extensions==4.16.0
